@@ -48,12 +48,22 @@ a:hover{transform:translateY(-4px);background:#1a1817}
 </section>
 </main>
 <script>
+  var portfolioEventNames = {
+    'CV': 'cv_click',
+    'Infographic': 'infographic_click',
+    'GitHub': 'github_click',
+    'LinkedIn': 'linkedin_click'
+  };
+
   document.querySelectorAll('.links a').forEach(function(link) {
     link.addEventListener('click', function() {
       var label = link.querySelector('.label');
-      if (typeof window.gtag === 'function' && label) {
-        window.gtag('event', 'portfolio_link_click', {
-          link_name: label.textContent.trim(),
+      var linkName = label ? label.textContent.trim() : '';
+      var eventName = portfolioEventNames[linkName];
+
+      if (typeof window.gtag === 'function' && eventName) {
+        window.gtag('event', eventName, {
+          link_name: linkName,
           link_url: link.href
         });
       }
